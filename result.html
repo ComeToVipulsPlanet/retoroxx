@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis - SkillForge AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        /* ==========================================
+           HEADER
+        ========================================== */
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+
+        /* ==========================================
+           GENERAL CARD
+        ========================================== */
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+
+        /* ==========================================
+           RESUME SCORE
+        ========================================== */
+
+        .score-card {
+            text-align: center;
+        }
+
+        .score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 15px 0;
+        }
+
+        .score-message {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+
+        /* ==========================================
+           SCORE BREAKDOWN
+        ========================================== */
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px;
+
+            background: #f8fafc;
+
+            border-radius: 10px;
+
+            margin-bottom: 10px;
+        }
+
+        .breakdown-name {
+            font-weight: bold;
+        }
+
+        .breakdown-points {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+
+        /* ==========================================
+           ATS SCORE
+        ========================================== */
+
+        .ats-card {
+            text-align: center;
+        }
+
+        .ats-score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #7c3aed;
+            margin: 15px 0;
+        }
+
+        .ats-description {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .ats-excellent {
+            color: #16a34a;
+        }
+
+        .ats-good {
+            color: #2563eb;
+        }
+
+        .ats-average {
+            color: #ca8a04;
+        }
+
+        .ats-poor {
+            color: #dc2626;
+        }
+
+
+        /* ==========================================
+           ATS CHECKS
+        ========================================== */
+
+        .ats-item {
+            background: #f8fafc;
+
+            padding: 16px;
+
+            border-radius: 10px;
+
+            margin-bottom: 12px;
+        }
+
+        .ats-item-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 7px;
+        }
+
+        .ats-item-header strong {
+            font-size: 16px;
+        }
+
+        .ats-item p {
+            color: #64748b;
+
+            margin-left: 35px;
+
+            line-height: 1.5;
+        }
+
+        .status-success {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 25px;
+
+            height: 25px;
+
+            background: #dcfce7;
+
+            color: #166534;
+
+            border-radius: 50%;
+
+            font-weight: bold;
+        }
+
+        .status-fail {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 25px;
+
+            height: 25px;
+
+            background: #fee2e2;
+
+            color: #991b1b;
+
+            border-radius: 50%;
+
+            font-weight: bold;
+        }
+
+
+        /* ==========================================
+           SKILLS
+        ========================================== */
+
+        .category {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .category h2 {
+            margin-bottom: 15px;
+        }
+
+        .skills {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+        .skill {
+            background: #e0f2fe;
+
+            color: #0369a1;
+
+            padding: 8px 14px;
+
+            border-radius: 20px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        /* ==========================================
+           RESUME TEXT
+        ========================================== */
+
+        .resume-text {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            margin-top: 30px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .resume-text h2 {
+            margin-bottom: 15px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+
+            line-height: 1.6;
+
+            color: #475569;
+
+            margin-top: 15px;
+        }
+
+
+        /* ==========================================
+           BUTTON
+        ========================================== */
+
+        .button-container {
+            text-align: center;
+
+            margin-top: 30px;
+
+            margin-bottom: 20px;
+        }
+
+        .back {
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .score,
+            .ats-score {
+                font-size: 45px;
+            }
+
+            .card,
+            .category,
+            .resume-text {
+                padding: 20px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- ==========================================
+         HEADER
+    ========================================== -->
+
+        <h1>SkillForge AI</h1>
+
+        <p class="subtitle">
+            Resume Analysis Results
+        </p>
+
+
+
+        <!-- ==========================================
+         RESUME SCORE
+    ========================================== -->
+
+        <div class="card score-card">
+
+            <h2>Resume Score</h2>
+
+            <div class="score">
+                {{ score }}/100
+            </div>
+
+
+            {% if score >= 80 %}
+
+            <h3>Excellent Resume 🎉</h3>
+
+            {% elif score >= 60 %}
+
+            <h3>Good Resume 👍</h3>
+
+            {% elif score >= 40 %}
+
+            <h3>Average Resume ⚠️</h3>
+
+            {% else %}
+
+            <h3>Needs Improvement ❗</h3>
+
+            {% endif %}
+
+
+            <p class="score-message">
+                Your resume has been analyzed by SkillForge AI.
+            </p>
+
+        </div>
+
+
+
+        <!-- ==========================================
+         SCORE BREAKDOWN
+    ========================================== -->
+
+        <div class="card">
+
+            <h2>📊 Score Breakdown</h2>
+
+            <br>
+
+
+            {% if breakdown %}
+
+            {% for category, points in breakdown.items() %}
+
+            <div class="breakdown-item">
+
+                <span class="breakdown-name">
+                    {{ category }}
+                </span>
+
+                <span class="breakdown-points">
+                    {{ points }} points
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ==========================================
+         ATS SCORE
+    ========================================== -->
+
+        <div class="card ats-card">
+
+            <h2>🤖 ATS Resume Score</h2>
+
+            <div class="ats-score">
+                {{ ats_score }}/100
+            </div>
+
+
+            {% if ats_score >= 80 %}
+
+            <h3 class="ats-excellent">
+                Excellent ATS Score 🎉
+            </h3>
+
+            <p class="ats-description">
+                Your resume is well optimized for Applicant Tracking Systems.
+            </p>
+
+
+            {% elif ats_score >= 60 %}
+
+            <h3 class="ats-good">
+                Good ATS Score 👍
+            </h3>
+
+            <p class="ats-description">
+                Your resume is fairly ATS-friendly, but there is room for improvement.
+            </p>
+
+
+            {% elif ats_score >= 40 %}
+
+            <h3 class="ats-average">
+                Average ATS Score ⚠️
+            </h3>
+
+            <p class="ats-description">
+                Your resume needs some improvements to become more ATS-friendly.
+            </p>
+
+
+            {% else %}
+
+            <h3 class="ats-poor">
+                Needs Improvement ❗
+            </h3>
+
+            <p class="ats-description">
+                Your resume needs significant ATS optimization.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ==========================================
+         ATS COMPATIBILITY CHECK
+    ========================================== -->
+
+        <div class="card">
+
+            <h2>📋 ATS Compatibility Check</h2>
+
+            <br>
+
+
+            {% if ats_results %}
+
+            {% for category, result in ats_results.items() %}
+
+            <div class="ats-item">
+
+                <div class="ats-item-header">
+
+
+                    {% if result.status %}
+
+                    <span class="status-success">
+                        ✓
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-fail">
+                        ✗
+                    </span>
+
+                    {% endif %}
+
+
+                    <strong>
+                        {{ category }}
+                    </strong>
+
+                </div>
+
+
+                <p>
+                    {{ result.message }}
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+
+
+        <!-- ==========================================
+         DETECTED SKILLS
+    ========================================== -->
+
+        <h2 style="margin-bottom: 20px;">
+            🧠 Detected Skills
+        </h2>
+
+
+        {% if skills %}
+
+        {% for category, skill_list in skills.items() %}
+
+        <div class="category">
+
+            <h2>
+                {{ category }}
+            </h2>
+
+
+            <div class="skills">
+
+                {% for skill in skill_list %}
+
+                <span class="skill">
+                    {{ skill }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="card">
+
+            <p>
+                No recognized skills were found.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- ==========================================
+         EXTRACTED RESUME TEXT
+    ========================================== -->
+
+        <div class="resume-text">
+
+            <h2>📄 Extracted Resume Text</h2>
+
+            <pre>{{ resume_text }}</pre>
+
+        </div>
+
+
+
+        <!-- ==========================================
+         BACK BUTTON
+    ========================================== -->
+
+        <div class="button-container">
+
+            <a href="/" class="back">
+                ← Analyze Another Resume
+            </a>
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Match - SkillForge AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           SCORE CARD
+        ========================= */
+
+        .score-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .score {
+            font-size: 60px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 15px 0;
+        }
+
+        .warning-score {
+            font-size: 55px;
+            margin: 15px 0;
+        }
+
+        .message {
+            color: #64748b;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           SECTIONS
+        ========================= */
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .section h2 {
+            margin-bottom: 15px;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .skill {
+            display: inline-flex;
+            align-items: center;
+            padding: 9px 15px;
+            margin: 3px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .matched {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .required {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+
+        /* =========================
+           AI RECOMMENDATIONS
+        ========================= */
+
+        .recommendations {
+            border-left: 5px solid #2563eb;
+        }
+
+        .recommendation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .recommendation {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        .recommendation-number {
+            min-width: 28px;
+            height: 28px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #2563eb;
+            color: white;
+
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px;
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .score {
+                font-size: 48px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+
+        <!-- =========================
+         HEADER
+    ========================= -->
+
+        <h1>SkillForge AI</h1>
+
+        <p class="subtitle">
+            Job Description Match
+        </p>
+
+
+        <!-- =========================
+         MATCH SCORE
+    ========================= -->
+
+        <div class="score-card">
+
+            <h2>Job Match Score</h2>
+
+
+            {% if match_score is not none %}
+
+            <div class="score">
+                {{ match_score }}%
+            </div>
+
+
+            {% if match_score >= 80 %}
+
+            <h3>Excellent Match 🎉</h3>
+
+            {% elif match_score >= 60 %}
+
+            <h3>Good Match 👍</h3>
+
+            {% elif match_score >= 40 %}
+
+            <h3>Moderate Match ⚠️</h3>
+
+            {% else %}
+
+            <h3>Low Match ❗</h3>
+
+            {% endif %}
+
+
+            <p class="message">
+                {{ match_message }}
+            </p>
+
+
+            {% else %}
+
+            <div class="warning-score">
+                ⚠️
+            </div>
+
+            <h3>Unable to Calculate Match</h3>
+
+            <p class="message">
+                {{ match_message }}
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- =========================
+         RESULTS
+    ========================= -->
+
+        {% if match_score is not none %}
+
+
+        <!-- MATCHED SKILLS -->
+
+        <div class="section">
+
+            <h2>🟢 Matched Skills</h2>
+
+            <div class="skills">
+
+                {% if matched_skills %}
+
+                {% for skill in matched_skills %}
+
+                <span class="skill matched">
+                    ✓ {{ skill }}
+                </span>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p>No matching skills found.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- MISSING SKILLS -->
+
+        <div class="section">
+
+            <h2>🔴 Missing Skills</h2>
+
+            <div class="skills">
+
+                {% if missing_skills %}
+
+                {% for skill in missing_skills %}
+
+                <span class="skill missing">
+                    ✗ {{ skill }}
+                </span>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p>
+                    Excellent! No important skills are missing. 🎉
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- REQUIRED SKILLS -->
+
+        <div class="section">
+
+            <h2>🔵 Skills Found in Job Description</h2>
+
+            <div class="skills">
+
+                {% if job_skills %}
+
+                {% for skill in job_skills %}
+
+                <span class="skill required">
+                    {{ skill }}
+                </span>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p>
+                    No recognized skills found in the job description.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             AI RECOMMENDATIONS
+        ========================= -->
+
+        <div class="section recommendations">
+
+            <h2>💡 SkillForge AI Recommendations</h2>
+
+            <div class="recommendation-list">
+
+                {% if recommendations %}
+
+                {% for recommendation in recommendations %}
+
+                <div class="recommendation">
+
+                    <span class="recommendation-number">
+                        {{ loop.index }}
+                    </span>
+
+                    <span>
+                        {{ recommendation }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <p>
+                    No recommendations available.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+        <!-- =========================
+         BACK BUTTON
+    ========================= -->
+
+        <div class="back-container">
+
+            <a href="/" class="back">
+                ← Analyze Another Resume
+            </a>
+
+        </div>
+
+
+    </div>
+
+</body>
+
+</html>

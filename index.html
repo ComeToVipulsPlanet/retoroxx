@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillForge AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            resize: vertical;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            color: #94a3b8;
+            font-weight: bold;
+        }
+
+        .icon {
+            font-size: 28px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>SkillForge AI</h1>
+
+        <p class="subtitle">
+            AI-Powered Resume Analyzer & Job Matcher
+        </p>
+
+
+        <!-- Resume Analyzer -->
+
+        <div class="card">
+
+            <h2>
+                <span class="icon">📄</span>
+                Analyze Your Resume
+            </h2>
+
+            <p>
+                Upload your PDF resume to detect skills and calculate your resume score.
+            </p>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                <input type="file" name="resume" accept=".pdf" required>
+
+                <button type="submit">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="divider">
+            OR
+        </div>
+
+
+        <!-- Job Matcher -->
+
+        <div class="card">
+
+            <h2>
+                <span class="icon">🎯</span>
+                Match Resume With Job
+            </h2>
+
+            <p>
+                Upload your resume and paste the job description to calculate your job match score.
+            </p>
+
+            <form action="/job-match" method="POST" enctype="multipart/form-data">
+
+                <input type="file" name="resume" accept=".pdf" required>
+
+                <textarea name="job_description" placeholder="Paste the job description here..." required></textarea>
+
+                <button type="submit">
+                    Analyze Job Match
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
